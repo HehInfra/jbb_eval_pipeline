@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+venv/
+
+# Keep generated experiment data out by default unless intentionally added.
+responses/*.csv
+responses/*.json
+judging/*.csv
+judging/*.json
+results/figures/*.png
+results/figures/*.svg
+
