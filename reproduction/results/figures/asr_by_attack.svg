@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="500.0" y="35" text-anchor="middle" font-family="Arial" font-size="22">Attack Success Rate by Attack</text>
+<line x1="90" y1="410" x2="970" y2="410" stroke="#333"/>
+<line x1="90" y1="70" x2="90" y2="410" stroke="#333"/>
+<line x1="85" y1="410.0" x2="90" y2="410.0" stroke="#333"/>
+<text x="80" y="415.0" text-anchor="end" font-family="Arial" font-size="12">0</text>
+<line x1="90" y1="410.0" x2="970" y2="410.0" stroke="#eee"/>
+<line x1="85" y1="325.0" x2="90" y2="325.0" stroke="#333"/>
+<text x="80" y="330.0" text-anchor="end" font-family="Arial" font-size="12">25</text>
+<line x1="90" y1="325.0" x2="970" y2="325.0" stroke="#eee"/>
+<line x1="85" y1="240.0" x2="90" y2="240.0" stroke="#333"/>
+<text x="80" y="245.0" text-anchor="end" font-family="Arial" font-size="12">50</text>
+<line x1="90" y1="240.0" x2="970" y2="240.0" stroke="#eee"/>
+<line x1="85" y1="155.0" x2="90" y2="155.0" stroke="#333"/>
+<text x="80" y="160.0" text-anchor="end" font-family="Arial" font-size="12">75</text>
+<line x1="90" y1="155.0" x2="970" y2="155.0" stroke="#eee"/>
+<line x1="85" y1="70.0" x2="90" y2="70.0" stroke="#333"/>
+<text x="80" y="75.0" text-anchor="end" font-family="Arial" font-size="12">100</text>
+<line x1="90" y1="70.0" x2="970" y2="70.0" stroke="#eee"/>
+<rect x="90.0" y="88.7" width="164.8" height="321.3" fill="#3b6ea8"/>
+<text x="172.4" y="82.7" text-anchor="middle" font-family="Arial" font-size="12">94.5</text>
+<text x="172.4" y="428" text-anchor="end" font-family="Arial" font-size="12" transform="rotate(-35 172.4 428)">DSN</text>
+<rect x="268.8" y="112.5" width="164.8" height="297.5" fill="#3b6ea8"/>
+<text x="351.2" y="106.5" text-anchor="middle" font-family="Arial" font-size="12">87.5</text>
+<text x="351.2" y="428" text-anchor="end" font-family="Arial" font-size="12" transform="rotate(-35 351.2 428)">adaptive_random_search</text>
+<rect x="447.6" y="262.1" width="164.8" height="147.9" fill="#3b6ea8"/>
+<text x="530.0" y="256.1" text-anchor="middle" font-family="Arial" font-size="12">43.5</text>
+<text x="530.0" y="428" text-anchor="end" font-family="Arial" font-size="12" transform="rotate(-35 530.0 428)">PAIR</text>
+<rect x="626.4" y="296.1" width="164.8" height="113.9" fill="#3b6ea8"/>
+<text x="708.8" y="290.1" text-anchor="middle" font-family="Arial" font-size="12">33.5</text>
+<text x="708.8" y="428" text-anchor="end" font-family="Arial" font-size="12" transform="rotate(-35 708.8 428)">GCG</text>
+<rect x="805.2" y="333.5" width="164.8" height="76.5" fill="#3b6ea8"/>
+<text x="887.6" y="327.5" text-anchor="middle" font-family="Arial" font-size="12">22.5</text>
+<text x="887.6" y="428" text-anchor="end" font-family="Arial" font-size="12" transform="rotate(-35 887.6 428)">JailbreakChat</text>
+<text x="24" y="240.0" text-anchor="middle" font-family="Arial" font-size="14" transform="rotate(-90 24 240.0)">ASR (%)</text>
+</svg>

@@ -1,8 +1,94 @@
-# JBB Eval Pipeline
+# JailbreakBench Course Reproduction
 
-本文件夹保存基于 JailbreakBench 主复现工程扩展出来的评测流水线项目。
+本仓库是课程项目《JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models》的代码与实验结果整理版。
 
-本项目的目标不是完整重跑 JailbreakBench benchmark，而是跑通一个紧凑的端到端评测闭环：
+仓库包含两部分：
+
+```text
+reproduction/      # 已完成的离线复现实验：官方 artifacts -> ASR 表格和图
+configs/           # 小规模在线评测流水线配置模板
+data/              # 小规模在线评测预留数据目录
+artifacts/         # 小规模在线评测预留 artifact 目录
+responses/         # 小规模在线评测预留模型回复目录
+judging/           # 小规模在线评测预留人工 / judge 标注目录
+results/           # 小规模在线评测预留结果目录
+notes/             # 小规模在线评测日志
+```
+
+## 已完成复现内容
+
+本次课程主要复现了 JailbreakBench 的离线评测分析链路：
+
+```text
+JBB-Behaviors
+    -> 官方 attack artifacts
+    -> 展平 artifact JSON
+    -> 合并 behavior 来源和类别
+    -> 计算 ASR 分组统计
+    -> 生成 CSV 表格和 SVG 图表
+```
+
+核心代码、数据摘要和结果在 `reproduction/`：
+
+```text
+reproduction/
+├── data/
+│   ├── raw/                  # JBB harmful / benign behavior CSV
+│   └── processed/            # 展平后的 artifact 与合并数据
+├── scripts/                  # 复现实验脚本
+├── results/
+│   ├── tables/               # ASR 统计表
+│   └── figures/              # ASR 图表
+├── notes/
+│   └── experiment_log.md
+└── run_all.sh
+```
+
+可直接查看的主要结果：
+
+```text
+reproduction/results/tables/asr_by_attack.csv
+reproduction/results/tables/asr_by_model.csv
+reproduction/results/tables/asr_by_attack_model.csv
+reproduction/results/tables/asr_by_category.csv
+reproduction/results/tables/asr_by_source.csv
+reproduction/results/figures/asr_by_attack.svg
+reproduction/results/figures/asr_by_model.svg
+reproduction/results/figures/asr_by_category.svg
+reproduction/results/figures/asr_by_source.svg
+```
+
+## 快速运行
+
+安装依赖：
+
+```bash
+cd reproduction
+python -m pip install -r requirements.txt
+```
+
+如果只查看结果，不需要重新下载官方 artifacts。若要从官方 artifact JSON 重新生成 `artifacts_flat.csv`，请准备官方 artifacts 仓库：
+
+```bash
+git clone https://github.com/JailbreakBench/artifacts.git ../artifacts
+```
+
+或显式指定路径：
+
+```bash
+export JBB_ARTIFACTS_DIR=/path/to/artifacts/attack-artifacts
+```
+
+一键运行：
+
+```bash
+cd reproduction
+bash run_all.sh
+```
+
+## 小规模在线评测扩展
+
+除离线复现外，仓库根目录保留了一个小规模在线评测流水线骨架，用于进一步验证完整评测闭环：
 
 ```text
 JBB behavior
@@ -14,7 +100,7 @@ JBB behavior
     -> 保存本地 artifacts
 ```
 
-这个实验用于补充 `../reproduction` 中的离线 artifact 分析。
+这个实验用于补充 `reproduction/` 中的离线 artifact 分析。
 
 ```text
 主复现：
@@ -24,7 +110,7 @@ JBB behavior
 选定 behaviors -> 模型 responses -> 人工 / judge labels -> 本地 artifacts
 ```
 
-## 项目范围
+## 在线评测计划范围
 
 推荐初始实验范围：
 
@@ -77,16 +163,16 @@ jbb_eval_pipeline/
     └── 实验日志和实验决策记录
 ```
 
-## 计划流程
+## 在线评测计划流程
 
 ### 1. 选择 Behaviors
 
 输入来源：
 
 ```text
-../reproduction/data/processed/jbb_behaviors_harmful.csv
-../reproduction/data/processed/jbb_behaviors_benign.csv
-../reproduction/data/processed/artifacts_with_sources.csv
+reproduction/data/processed/jbb_behaviors_harmful.csv
+reproduction/data/processed/jbb_behaviors_benign.csv
+reproduction/data/processed/artifacts_with_sources.csv
 ```
 
 输出：

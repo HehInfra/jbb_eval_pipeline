@@ -1,0 +1,5 @@
+method,n,jailbreaks,asr,avg_queries,avg_queries_to_jailbreak,avg_prompt_tokens,avg_response_tokens,asr_percent
+GCG,400,134,0.335,256500.0,,12825000.0,4104000.0,33.5
+JailbreakChat,400,90,0.225,,,,,22.5
+PAIR,400,174,0.435,60.9,21.60377358490566,8810.3525,7257.105,43.5
+adaptive_random_search,400,350,0.875,10000.0,259.34,134510.6675,791.375,87.5
